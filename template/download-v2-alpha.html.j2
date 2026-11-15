@@ -20,7 +20,7 @@ GNU Affero General Public License for more details.
 <meta name="description"
       content=
       "{% trans %}
-      Download Zrythm v2 alpha for testing purposes.
+      Download the Zrythm v2 alpha and help us test the next major version.
       {% endtrans %}" />
 {% endblock head_content %}
 
@@ -29,15 +29,15 @@ GNU Affero General Public License for more details.
     <section class="hero__container container">
         <h2 class="hero__title">{{ _('v2 Alpha') }}</h2>
         <div class="hero__screenshot" style="margin-top: 2rem;">
-            <img src="{{ url('static/images/screenshots/screenshot-20260729.png') }}" class="hero__image" alt="{{ _('Zrythm v2 screenshot') }}" style="transform: none;">
+            <img src="{{ url('static/images/screenshots/screenshot-20261115.png') }}" class="hero__image" alt="{{ _('Zrythm v2 screenshot') }}" style="transform: none;">
         </div>
     </section>
 </section>
 
 <section>
     <div class="container" style="text-align: center;">
-        <p>{% trans %}Zrythm v2 is a major rewrite that brings improved cross-platform support and stability.{% endtrans %}</p>
-        <p>{% trans %}These builds are being made available for a limited time so everyone can try v2 and give feedback before the official release.{% endtrans %}</p>
+        <p>{% trans %}Zrythm v2 is a major rewrite with improved cross-platform support and stability.{% endtrans %}</p>
+        <p>{% trans %}These builds are available for a limited time before the official release. Try v2 and send us your feedback.{% endtrans %}</p>
         <p>{{ _('Version') }}: v{{ alpha_ver.split('+')[0] }}
             {%- if '+' in alpha_ver %}
             <small style="color: var(--color-grayscale-700);">+{{ alpha_ver.split('+')[1] }}</small>
@@ -49,15 +49,15 @@ GNU Affero General Public License for more details.
 <h3 class="header--underline">{{ _('Downloads') }}</h3>
 <section>
     <div class="container" style="text-align: center;">
-        <p style="display: inline-block; padding: 0.5rem 1rem; border: 1px solid var(--color-primary-400); border-radius: 0.25rem; color: var(--color-primary-200);">{{ _('This is pre-release software intended for testing only. Not suitable for production use. Use at your own risk.') }}</p>
+        <p style="display: inline-block; padding: 0.5rem 1rem; border: 1px solid var(--color-primary-400); border-radius: 0.25rem; color: var(--color-primary-200);">{{ _('This is pre-release software for testing only. It may crash or lose data. Please do not use it for important projects.') }}</p>
     </div>
-    {% set alpha_artifacts = [('GNU/Linux (x86_64 AppImage)', '-Linux-x86_64.AppImage'), ('GNU/Linux (aarch64 AppImage)', '-Linux-aarch64.AppImage'), ('Windows (x64)', '-win64.exe'), ('Windows (ARM64EC, experimental)', '-win-arm64ec.exe'), ('MacOS (Apple Silicon & Intel)', '-MacOS.dmg')] %}
+    {% set alpha_artifacts = [('GNU/Linux (x86_64 AppImage)', '-Linux-x86_64.AppImage'), ('GNU/Linux (aarch64 AppImage)', '-Linux-aarch64.AppImage'), ('Windows (x64)', '-win64.exe'), ('Windows (ARM64EC, experimental)', '-win-arm64ec.exe'), ('macOS (Apple Silicon & Intel)', '-MacOS.dmg')] %}
     {% set linux_artifacts = [(_('x86_64'), '-Linux-x86_64.AppImage'), (_('aarch64'), '-Linux-aarch64.AppImage')] %}
     {% set win_artifacts = [(_('x64'), '-win64.exe'), (_('ARM64EC (experimental)'), '-win-arm64ec.exe')] %}
     <div class="container" style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; padding: 1rem 0;">
         <a class="btn" href="#linuxmodal" aria-haspopup="dialog">GNU/Linux</a>
         <a class="btn" href="#winmodal" aria-haspopup="dialog">Windows</a>
-        <a class="btn" href="{{ downloads_url }}Zrythm-{{ alpha_ver }}-MacOS.dmg">MacOS</a>
+        <a class="btn" href="{{ downloads_url }}Zrythm-{{ alpha_ver }}-MacOS.dmg">macOS</a>
         <a class="btn" href="{{ git_url }}">{{ _('Source Code') }}</a>
     </div>
     <div class="modal" id="linuxmodal">
@@ -111,7 +111,9 @@ GNU Affero General Public License for more details.
 <h3 class="header--underline">{{ _('Installation Instructions') }}</h3>
 <section>
     <div class="container" style="text-align: center;">
-        <p>{{ _('For Windows and MacOS, double click the installer and follow the instructions. For GNU/Linux, make the AppImage executable and run it.') }}</p>
+        <p>{{ _('On Windows and macOS, double-click the installer and follow the instructions.') }}</p>
+        <p>{{ _('On GNU/Linux, mark the AppImage as executable and run it. For example:') }}</p>
+        <p><code>chmod +x Zrythm-*.AppImage &amp;&amp; ./Zrythm-*.AppImage</code></p>
     </div>
 </section>
 
@@ -119,9 +121,9 @@ GNU Affero General Public License for more details.
 <section>
     <div class="container" style="text-align: center;">
         <ul style="display: inline-block; text-align: left; padding-left: 1.5rem;">
-            <li>{{ _('GNU/Linux: GNU libc 2.31 or higher, X11/Xwayland, x86_64 CPU with AVX support or aarch64 CPU') }}</li>
-            <li>{{ _('Windows: Windows 10 (1809 or later) or 11, CPU with AVX support') }}</li>
-            <li>{{ _('MacOS: macOS 13 or higher') }}</li>
+            <li>{{ _('GNU/Linux: GNU libc 2.35 or newer (for example Ubuntu 22.04, Debian 12, or Fedora 36), X11 or Xwayland, and an x86_64 CPU with AVX support (most CPUs since 2011) or an aarch64 CPU') }}</li>
+            <li>{{ _('Windows: Windows 10 (October 2018 update or newer) or Windows 11, with AVX support') }}</li>
+            <li>{{ _('macOS: macOS 13 (Ventura) or newer') }}</li>
         </ul>
     </div>
 </section>
@@ -130,10 +132,10 @@ GNU Affero General Public License for more details.
 <section>
     <div class="container" style="text-align: center;">
         <ul style="display: inline-block; text-align: left; padding-left: 1.5rem;">
-            <li>{{ _('Projects saved in v2 are not compatible with v1 and vice versa') }}</li>
-            <li>{{ _('Some features from v1 may not yet be available') }}</li>
-            <li>{{ _('There may be crashes, data loss, or other issues') }}</li>
-            <li>{% trans url=issue_tracker %}Please report bugs on the <a href="{{ url }}">issue tracker</a>{% endtrans %}</li>
+            <li>{{ _('Projects saved in v2 cannot be opened in v1, and projects saved in v1 cannot be opened in v2') }}</li>
+            <li>{{ _('Some features from v1 are not available yet') }}</li>
+            <li>{{ _('Crashes, data loss, and other problems are possible') }}</li>
+            <li>{% trans url=issue_tracker %}Please report any problems on the <a href="{{ url }}">issue tracker</a>. Every report helps us make v2 better.{% endtrans %}</li>
         </ul>
     </div>
 </section>

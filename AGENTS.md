@@ -115,4 +115,5 @@ export GET_VERSION=            # "YES" to fetch latest Zrythm version
 
 - When adding translatable text, use `{{ _('...') }}` then run `make locale-update` to update POT/PO files
 - SCSS changes require `make template` to recompile to CSS
+- The v2 alpha version shown on the download page is pinned in `template.py`; it overrides the latest `v2.*.0-alpha.*` git tag, so update it there when releasing a new alpha
 - The main branch is `master`
